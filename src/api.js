@@ -1,13 +1,12 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "/api/",
+  baseURL: import.meta.env.VITE_API_URL || "/api/",
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-// Automatically attach the access token to API requests
 API.interceptors.request.use((config) => {
   const token = localStorage.getItem("accessToken");
 
